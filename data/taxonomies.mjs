@@ -55,6 +55,9 @@ export const SERIES = {
 	complex: "コンプレックス",
 	speedmaster: "スピードマスター石鯛",
 	"kisu-special": "キススペシャル",
+	miravel: "ミラベル",
+	nexave: "ネクサーブ",
+	barchetta: "バルケッタ",
 	exist: "イグジスト",
 	certate: "セルテート",
 	airity: "エアリティ",
@@ -77,6 +80,7 @@ export const SERIES = {
 	"daiwa-imz": "IM Z",
 	genpaou: "幻覇王",
 	"surf-basia": "サーフベーシア",
+	seapower: "シーパワー",
 };
 
 export const TIERS = {
