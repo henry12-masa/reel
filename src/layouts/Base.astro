@@ -58,7 +58,12 @@ const titleIncludesSiteName =
 	title === siteTitle ||
 	title.endsWith(` | ${siteTitle}`) ||
 	title.endsWith(` — ${siteTitle}`);
-const fullTitle = titleIncludesSiteName ? title : `${title} — ${siteTitle}`;
+// 区切りは「 — 」にそろえる(EmDash の SEO 題名は「 | 」で来る)
+const fullTitle = !titleIncludesSiteName
+	? `${title} — ${siteTitle}`
+	: title.endsWith(` | ${siteTitle}`)
+		? `${title.slice(0, -(siteTitle.length + 3))} — ${siteTitle}`
+		: title;
 
 const menu = menuResult.data;
 const menuItems = menu?.items ?? [];

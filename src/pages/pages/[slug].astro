@@ -24,6 +24,12 @@ if (!page) {
 
 if (Astro.cache?.enabled) Astro.cache.set(cacheHint);
 const { siteTitle } = resolveBlogSiteIdentity(await getSiteSettings());
+// 説明文が未設定なら、本文の最初の段落を使う
+const firstParagraph = (() => {
+	const b = ((page.data.content ?? []) as any[]).find((x) => x?._type === "block" && x.style === "normal");
+	const text = (b?.children ?? []).map((c: any) => c.text ?? "").join("").trim();
+	return text ? (text.length > 120 ? `${text.slice(0, 119)}…` : text) : undefined;
+})();
 const seo = getSeoMeta(page, {
 	siteTitle,
 	siteUrl: Astro.url.origin,
@@ -34,7 +40,7 @@ const seo = getSeoMeta(page, {
 <Base
 	title={seo.title}
 	pageTitle={seo.ogTitle}
-	description={seo.description}
+	description={seo.description ?? firstParagraph}
 	canonical={seo.canonical}
 	robots={seo.robots}
 	content={{ collection: "pages", id: page.data.id, slug }}
