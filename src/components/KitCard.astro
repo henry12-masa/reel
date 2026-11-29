@@ -12,7 +12,8 @@ interface Props {
 const { game, headingLevel = 3, variant = "card" } = Astro.props;
 const Heading = `h${headingLevel}` as const;
 const href = `/kits/${game.slug}`;
-const titleId = `game-${variant}-${game.slug}`;
+// 同じページに同じリールのカードが2回出ても id が重ならないようにする
+const titleId = `game-${variant}-${game.slug}-${Math.random().toString(36).slice(2, 7)}`;
 ---
 
 <article class:list={["game", `game--${variant}`]} data-era={game.era?.slug}>

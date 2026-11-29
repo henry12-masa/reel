@@ -43,7 +43,7 @@ const eras = ERAS.map((era) => {
 			<ul>
 				{eras.map(({ era }) => (
 					<li data-era={era.slug}>
-						<a href={`#${era.slug}`}><span class="dot" aria-hidden="true" />{era.short}</a>
+						<a href={`#era-${era.slug}`}><span class="dot" aria-hidden="true" />{era.short}</a>
 					</li>
 				))}
 			</ul>
@@ -52,7 +52,7 @@ const eras = ERAS.map((era) => {
 
 	{
 		eras.map(({ era, years, count }) => (
-			<section class="band section" id={era.slug} data-era={era.slug} aria-labelledby={`h-${era.slug}`}>
+			<section class="band section" id={`era-${era.slug}`} data-era={era.slug} aria-labelledby={`h-${era.slug}`}>
 				<div class="frame">
 					<div class="era-head">
 						<h2 id={`h-${era.slug}`}>{era.label}</h2>
