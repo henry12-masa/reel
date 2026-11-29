@@ -48,7 +48,11 @@ export function formatCatalogDate(d: string, model = 0) {
 	return model ? `${y.slice(2)}年式` : `${y}年`;
 }
 
-/** 検索用: 全角半角・大文字小文字・空白の違いを無視して比べる */
+/** 検索用: 全角半角・大文字小文字・空白・ひらがなとカタカナの違いを無視して比べる */
 export function normalizeForSearch(s: string) {
-	return s.normalize("NFKC").toLowerCase().replace(/\s+/g, "");
+	return s
+		.normalize("NFKC")
+		.toLowerCase()
+		.replace(/\s+/g, "")
+		.replace(/[ぁ-ゖ]/g, (c) => String.fromCharCode(c.charCodeAt(0) + 0x60));
 }

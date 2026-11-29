@@ -1,6 +1,6 @@
 ---
 import type { CatalogRow } from "../lib/catalog";
-import { formatCatalogDate } from "../lib/catalog";
+import { formatCatalogDate, normalizeForSearch } from "../lib/catalog";
 import { amazonCatalogUrl } from "../lib/amazon";
 
 interface Props {
@@ -30,7 +30,7 @@ const { rows, showYear = false, heads = ["年", "機種", "メーカー"] } = As
 				rows.map(([date, title, publisher, dl, slug, ship, re]) => {
 					const amazon = amazonCatalogUrl(`${publisher.split(" ")[0]} ${ship === 1 && date ? date.slice(2, 4) : ""}${title}`, dl);
 					return (
-						<tr data-q={`${title} ${publisher} ${re ?? ""}`.normalize("NFKC").toLowerCase().replace(/\s+/g, "")}>
+						<tr data-q={normalizeForSearch(`${title} ${publisher} ${re ?? ""}`)}>
 							<td class="ct__date">
 								{formatCatalogDate(date, ship)}
 								{date && ship !== 1 && <span class="ct__ship">発売</span>}

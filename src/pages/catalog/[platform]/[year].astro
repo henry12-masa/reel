@@ -57,7 +57,11 @@ Astro.response.headers.set("Cache-Control", "public, max-age=3600");
 	const count = document.querySelector(".filter__count");
 	const rows = [...document.querySelectorAll<HTMLTableRowElement>(".ct tbody tr")];
 	input?.addEventListener("input", () => {
-		const q = input.value.normalize("NFKC").toLowerCase().replace(/\s+/g, "");
+		const q = input.value
+			.normalize("NFKC")
+			.toLowerCase()
+			.replace(/\s+/g, "")
+			.replace(/[ぁ-ゖ]/g, (c) => String.fromCharCode(c.charCodeAt(0) + 0x60));
 		let shown = 0;
 		for (const row of rows) {
 			const hit = !q || (row.dataset.q ?? "").includes(q);
