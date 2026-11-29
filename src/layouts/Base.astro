@@ -68,6 +68,9 @@ const fullTitle = !titleIncludesSiteName
 const menu = menuResult.data;
 const menuItems = menu?.items ?? [];
 
+// 画像のないページは共有用の画像(public/og.png)を使う
+const ogImage = image ?? `${Astro.url.origin}/og.png`;
+
 // Build public page context for plugin contributions
 // SEO data is passed here and rendered securely by EmDashHead
 const pageCtx = createPublicPageContext({
@@ -77,10 +80,10 @@ const pageCtx = createPublicPageContext({
 	title: fullTitle,
 	pageTitle: pageTitle ?? title,
 	description,
-	canonical,
-	image,
+	canonical: canonical ?? `${Astro.url.origin}${Astro.url.pathname.replace(/\/$/, "") || "/"}`,
+	image: ogImage,
 	content,
-	seo: { ogImage: image, robots },
+	seo: { ogImage, robots },
 	articleMeta: { publishedTime, modifiedTime, author },
 	siteName: siteTitle,
 });
