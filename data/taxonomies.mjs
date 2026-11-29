@@ -58,6 +58,11 @@ export const SERIES = {
 	miravel: "ミラベル",
 	nexave: "ネクサーブ",
 	barchetta: "バルケッタ",
+	stile: "スティーレ",
+	talica: "タリカ",
+	activecast: "アクティブキャスト",
+	freegen: "フリーゲン",
+	plays: "プレイズ",
 	exist: "イグジスト",
 	certate: "セルテート",
 	airity: "エアリティ",
@@ -81,6 +86,11 @@ export const SERIES = {
 	genpaou: "幻覇王",
 	"surf-basia": "サーフベーシア",
 	seapower: "シーパワー",
+	ryoga: "RYOGA",
+	admira: "アドミラ",
+	ginrou: "銀狼",
+	hrf: "HRF",
+	saltist: "ソルティスト",
 };
 
 export const TIERS = {
