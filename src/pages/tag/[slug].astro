@@ -52,8 +52,8 @@ const filteredPosts = posts.map((post) => ({
 ---
 
 <Base
-	title={`Posts tagged "${term.label}"`}
-	description={`特集一覧 tagged with ${term.label}`}
+	title={`「${term.label}」の特集`}
+	description={`巻き継ぐの「${term.label}」の特集一覧`}
 >
 	<header class="band intro">
 		<div class="frame archive-intro">
@@ -61,7 +61,7 @@ const filteredPosts = posts.map((post) => ({
 				<p class="eyebrow">Tag</p>
 				<h1 class="intro__title">{term.label}</h1>
 				<p class="intro__lead">
-					{term.description || `Posts tagged ${term.label}, newest first.`}
+					{term.description || `「${term.label}」の特集を、新しい順に並べています。`}
 				</p>
 			</div>
 			<a href="/posts" class="arrow-link">

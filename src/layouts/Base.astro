@@ -212,7 +212,10 @@ const year = new Date().getFullYear();
 							resultsClass="site-search-results"
 							resultClass="site-search-result"
 							collections={["kits", "posts", "pages"]}
-						/>
+						>
+							<div slot="loading" class="emdash-live-search-loading">検索しています…</div>
+							<div slot="no-results" class="emdash-live-search-no-results">見つかりませんでした</div>
+						</LiveSearch>
 						<kbd class="site-search__kbd" aria-hidden="true"
 							><span dir="ltr">⌘K</span></kbd
 						>
