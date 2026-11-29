@@ -10,6 +10,7 @@ import {
 import { Image, PortableText, WidgetArea } from "emdash/ui";
 import { Comments, CommentForm } from "emdash/ui/comments";
 import Base from "../../layouts/Base.astro";
+import { loadGames } from "../../lib/kits";
 import Byline from "../../components/Byline.astro";
 import PostCard from "../../components/PostCard.astro";
 import AdUnit from "../../components/AdUnit.astro";
@@ -111,6 +112,28 @@ const hasHeadings = (post.data.content ?? []).some(
 		(block.style === "h2" || block.style === "h3"),
 );
 
+// 本文で紹介したリールの種類ごとに、全機種名簿への入口を出す
+const kitSlugs = new Set(
+	((post.data.content ?? []) as any[]).flatMap((b) =>
+		(Array.isArray(b?.markDefs) ? b.markDefs : [])
+			.map((d: any) => (typeof d?.href === "string" && d.href.startsWith("/kits/") ? d.href.slice(6) : null))
+			.filter(Boolean),
+	),
+);
+const catalogGrades: { slug: string; label: string; count: number }[] = [];
+if (kitSlugs.size > 0) {
+	const { games } = await loadGames();
+	const byGrade = new Map<string, { slug: string; label: string; count: number }>();
+	for (const g of games) {
+		if (!kitSlugs.has(g.slug) || !g.grades[0]) continue;
+		const gr = g.grades[0];
+		const cur = byGrade.get(gr.slug) ?? { slug: gr.slug, label: gr.label, count: 0 };
+		cur.count++;
+		byGrade.set(gr.slug, cur);
+	}
+	catalogGrades.push(...[...byGrade.values()].sort((a, b) => b.count - a.count));
+}
+
 // 本文の2つ目の見出しの前に記事内広告を挟む
 const [contentHead, contentTail] = splitAtHeading((post.data.content ?? []) as any[]);
 ---
@@ -148,7 +171,7 @@ const [contentHead, contentTail] = splitAtHeading((post.data.content ?? []) as a
 					</a>
 					{
 						tags.length > 0 && (
-							<ul class="chips post-header__tags" aria-label="Tags">
+							<ul class="chips post-header__tags" aria-label="タグ">
 								{tags.map((t) => (
 									<li>
 										<a href={`/tag/${t.slug}`} class="chip">
@@ -179,7 +202,7 @@ const [contentHead, contentTail] = splitAtHeading((post.data.content ?? []) as a
 									</time>
 								)
 							}
-							<span>{readingTime} min read</span>
+							<span>{readingTime}分で読めます</span>
 						</p>
 					</div>
 				</div>
@@ -232,7 +255,7 @@ const [contentHead, contentTail] = splitAtHeading((post.data.content ?? []) as a
 						}
 						<div class="post-fact">
 							<dt class="eyebrow">読了時間</dt>
-							<dd>{readingTime} min</dd>
+							<dd>約{readingTime}分</dd>
 						</div>
 					</dl>
 				</div>
@@ -243,6 +266,20 @@ const [contentHead, contentTail] = splitAtHeading((post.data.content ?? []) as a
 						<AdUnit kind="article" />
 						{contentTail.length > 0 && <PortableText value={contentTail} />}
 					</div>
+
+					{
+						catalogGrades.length > 0 && (
+							<aside class="post-catalog" aria-labelledby="post-catalog-title">
+								<h2 id="post-catalog-title" class="post-catalog__title">同じ種類のリールを全機種名簿で見る</h2>
+								<p class="post-catalog__lead">この特集で紹介したリールの種類です。名簿には、シマノとダイワのほかの機種も年ごとに並んでいます。</p>
+								<ul class="chips">
+									{catalogGrades.map((g) => (
+										<li><a href={`/catalog/${g.slug}`} class="chip">{g.label}の全機種</a></li>
+									))}
+								</ul>
+							</aside>
+						)
+					}
 
 					<section class="post-comments" aria-labelledby="comments-title">
 						<h2 id="comments-title" class="eyebrow">コメント</h2>
@@ -992,6 +1029,32 @@ const [contentHead, contentTail] = splitAtHeading((post.data.content ?? []) as a
 	}
 
 	/* 続けて読む */
+	.post-catalog {
+		margin-top: var(--spacing-8);
+		padding: var(--spacing-5) var(--spacing-6);
+		background: var(--color-surface);
+		border-radius: var(--radius-xl);
+		box-shadow: var(--shadow-card);
+	}
+
+	.post-catalog__title {
+		font-size: var(--font-size-lg);
+	}
+
+	.post-catalog__lead {
+		margin: var(--spacing-2) 0 var(--spacing-3);
+		font-size: var(--font-size-sm);
+		color: var(--color-text-secondary);
+	}
+
+	.post-catalog .chips {
+		list-style: none;
+		display: flex;
+		flex-wrap: wrap;
+		gap: var(--spacing-2);
+		padding: 0;
+	}
+
 	.related {
 		container-type: inline-size;
 	}
