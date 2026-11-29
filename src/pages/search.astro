@@ -4,6 +4,7 @@ export const prerender = false;
 import { search } from "emdash";
 import Base from "../layouts/Base.astro";
 import { loadGames } from "../lib/kits";
+import { normalizeForSearch } from "../lib/catalog";
 
 const query = Astro.url.searchParams.get("q")?.trim() || "";
 
@@ -14,6 +15,13 @@ const query = Astro.url.searchParams.get("q")?.trim() || "";
 const { items: results, nextCursor } = query
 	? await search(query, { collections: ["kits", "posts", "pages"], limit: 30 })
 	: { items: [], nextCursor: undefined };
+// ひらがなで入力されたら、カタカナに直した語でも探して足す(すてら→ステラ)
+const kanaQuery = query.replace(/[ぁ-ゖ]/g, (c) => String.fromCharCode(c.charCodeAt(0) + 0x60));
+if (query && kanaQuery !== query) {
+	const { items: more } = await search(kanaQuery, { collections: ["kits", "posts", "pages"], limit: 30 });
+	const seen = new Set(results.map((r) => `${r.collection}/${r.id}`));
+	results.push(...more.filter((r) => !seen.has(`${r.collection}/${r.id}`)));
+}
 
 function escapeHtml(text: string) {
 	return text
@@ -42,11 +50,11 @@ const rows = results.map((result) => {
 
 // 全文検索は3文字未満の日本語に弱いので、キットは商品名・品番の部分一致を先に出す
 if (query) {
-	const needle = query.toLowerCase();
+	const needle = normalizeForSearch(query);
 	const { games } = await loadGames();
 	const hits = games
 		.filter((g) =>
-			[g.title, g.model, ...g.series.map((x) => x.label)].some((v) => v.toLowerCase().includes(needle)),
+			[g.title, g.model, ...g.series.map((x) => x.label)].some((v) => normalizeForSearch(v ?? "").includes(needle)),
 		)
 		.slice(0, 30)
 		.map((g) => ({
