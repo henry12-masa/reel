@@ -53,12 +53,12 @@ const postsWithTags = posts.map((post) => ({
 						</h2>
 						<p class="empty-state__text">
 							{cursor
-								? "You have reached the end of the archive."
-								: "Published posts will show up here."}
+								? "特集はここまでです。"
+								: "公開した特集が、ここに並びます。"}
 						</p>
 						{cursor && (
 							<div class="empty-state__actions">
-								<a href="/kits" class="btn btn--ghost">
+								<a href="/posts" class="btn btn--ghost">
 									最初のページ
 								</a>
 							</div>

@@ -1,4 +1,5 @@
 ---
+import { getEmDashCollection } from "emdash";
 import { PortableText, Image } from "emdash/ui";
 import Base from "../../layouts/Base.astro";
 import KitCard from "../../components/KitCard.astro";
@@ -25,6 +26,17 @@ const hasContent = Array.isArray(game.content) && game.content.length > 0;
 // 本文の2つ目の見出しの前に記事内広告を挟む
 const [contentHead, contentTail] = hasContent ? splitAtHeading(game.content as any[]) : [[], []];
 const amazonKit = amazonForGame(game);
+// このリールを本文で紹介している特集(新しい順)
+const { entries: allPosts, cacheHint: postsCacheHint } = await getEmDashCollection("posts", {
+	orderBy: { published_at: "desc" },
+	limit: 200,
+});
+if (Astro.cache?.enabled) Astro.cache.set(postsCacheHint);
+const kitHref = `/kits/${game.slug}`;
+const mentionedIn = allPosts.filter((p) =>
+	Array.isArray(p.data.content) &&
+	(p.data.content as any[]).some((b) => Array.isArray(b?.markDefs) && b.markDefs.some((d: any) => d?.href === kitHref)),
+);
 // 同じグレードの一覧と、作るための道具
 const grade = game.grades[0] ? gradeInfo(game.grades[0].slug) : null;
 const extraLinks = [...(grade?.amazon ? [grade.amazon] : []), ...toolLinks().slice(0, 2)];
@@ -157,6 +169,18 @@ const extraLinks = [...(grade?.amazon ? [grade.amazon] : []), ...toolLinks().sli
 					primary={amazonKit}
 					links={extraLinks}
 				/>
+				{
+					mentionedIn.length > 0 && (
+						<div class="mentioned">
+							<h2 class="sub-title">このリールが出てくる特集</h2>
+							<ul class="mentioned__list">
+								{mentionedIn.map((p) => (
+									<li><a href={`/posts/${p.id}`}>{p.data.title}</a></li>
+								))}
+							</ul>
+						</div>
+					)
+				}
 				{
 					sameYear.length > 0 && (
 						<div class="same-year">
@@ -377,6 +401,21 @@ const extraLinks = [...(grade?.amazon ? [grade.amazon] : []), ...toolLinks().sli
 	.sub-title {
 		margin-bottom: var(--spacing-3);
 		font-size: var(--font-size-lg);
+	}
+
+	.mentioned__list {
+		display: flex;
+		flex-direction: column;
+		gap: var(--spacing-2);
+		padding-inline-start: 1.2em;
+	}
+
+	.mentioned__list a {
+		color: var(--color-text);
+	}
+
+	.mentioned__list a:hover {
+		color: var(--color-brand);
 	}
 
 	.same-year .chips {
