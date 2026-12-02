@@ -422,7 +422,7 @@ export const features = [
 
 厳選リールでは、汎用スピニングの[[shimano-26-nasci]]が26年式です。500番からC5000XGまでの12品番で、上位機種からインフィニティドライブ、ワンピースベール、アンチツイストフィンを受け継ぎました。大型魚用のレバードラグの[[shimano-26-talica]]と、磯のレバーブレーキの[[shimano-26-bb-x-remare]]も26年式です。
 
-公式サイトには、ほかにも26年式のリールが載っています。[[shimano-23-vanquish]]と別の品番構成の「ヴァンキッシュ CE」、[[shimano-21-calcutta-conquest]]の仲間の「カルカッタコンクエストDC」と「BFSリミテッド」、[[shimano-22-ocea-conquest]]の小型版の「オシアコンクエストFT」、電動の「ビーストマスター」の1000と3000II、エギング用の「セフィアBB」です。
+厳選リールでは、ほかにも26年式のリールがあります。26年限定の[[shimano-26-vanquish-ce]]、DCブレーキの丸型の[[shimano-26-calcutta-conquest-dc]]、鯛ラバ向けの[[shimano-26-ocea-conquest-ft]]、ジギング用の[[shimano-26-ocea-jigger-ct]]、DCブレーキの[[shimano-26-scorpion-dc-md]]、エギング用の[[shimano-26-sephia-bb]]、ライトソルト用の[[shimano-26-soare-bb]]、スピニングの[[shimano-26-miravel]]と[[shimano-26-nexave]]です。公式サイトには、このほか26年式のカルカッタコンクエストBFSリミテッドや、電動のビーストマスターの1000と3000IIも載っています。
 
 ## ダイワの2026年発売
 
@@ -628,7 +628,7 @@ DCブレーキは、スプールの回転をマイコンで感知して、ブレ
 
 ## ほかのDC搭載機
 
-シマノの公式サイトには、ほかにもDCブレーキの名前が付くリールが載っています。23SLX DC、22SLX DC XT、22クラドDC、26スコーピオンDC MD、26カルカッタコンクエストDC、シーバス用の22エクスセンスDCなどです。DCブレーキを載せない遠心ブレーキのモデルには、[[shimano-25-antares]]や[[shimano-24-slx]]があります。
+DCブレーキのリールは、ほかにも厳選リールで紹介しています。大型魚向けの[[shimano-26-scorpion-dc-md]]、丸型の[[shimano-26-calcutta-conquest-dc]]、シーバス用の[[shimano-22-exsence-dc]]です。シマノの公式サイトには、23SLX DC、22SLX DC XT、22クラドDCなども載っています。DCブレーキを載せない遠心ブレーキのモデルには、[[shimano-25-antares]]や[[shimano-24-slx]]があります。
 
 ## DCと遠心ブレーキ
 
@@ -665,7 +665,7 @@ DCブレーキはブレーキの調整をリールに任せられるので、バ
 
 ## ほかのベイトフィネス機
 
-シマノの公式サイトには、軽いルアー向けの25SLX BFS、23カルカッタコンクエストBFS、26カルカッタコンクエストBFSリミテッドなども載っています。
+シマノの軽いルアー向けでは、SLXのBFSモデルの[[shimano-25-slx-bfs]]も厳選リールで紹介しています。公式サイトには、23カルカッタコンクエストBFS、26カルカッタコンクエストBFSリミテッドなども載っています。
 
 ## 選ぶ前に
 

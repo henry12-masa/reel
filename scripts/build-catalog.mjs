@@ -4,7 +4,7 @@
 //   年の分からない機種は <種類>/0.json にまとめる(ページでは「年不明」と表示)。
 // 年はダイワが公式の発売年、シマノが品名の年式(年式なら6番目の値が1)。
 import { mkdirSync, rmSync, writeFileSync } from "node:fs";
-import { loadRoster, rosterRowFor } from "../data/catalog/roster.mjs";
+import { loadRoster, nameKey, rosterRowFor } from "../data/catalog/roster.mjs";
 import { games } from "../data/catalog.mjs";
 import { GRADES } from "../data/taxonomies.mjs";
 
@@ -22,6 +22,20 @@ const picked = new Map();
 for (const g of games) {
 	const row = rosterRowFor(g, raw);
 	if (row) picked.set(row, g.slug);
+}
+
+// 同じ機種で品番ごとに発売年が分かれる行(26RYOGAの2025年と2026年など)にも、厳選リールへのリンクを付ける。
+// 年式つきの名前が完全に同じ・前後1年・同じメーカー・同じ種類で、当てはまる厳選リールが1件だけのときに限る。
+for (const r of raw) {
+	if (picked.has(r) || !r.d) continue;
+	const cands = games.filter((g) => {
+		if (g.makerKey !== r.c || !g.grades.includes(r.s)) return false;
+		if (Math.abs(Number(r.d) - Number(g.released)) > 1) return false;
+		// 年式つきの名前(26RYOGAなど)が完全に同じ行だけ。年式のない名前や派生モデルには付けない
+		const key = nameKey(g.roster);
+		return /^\d{2}/.test(key) && nameKey(r.n) === key;
+	});
+	if (cands.length === 1) picked.set(r, cands[0].slug);
 }
 
 rmSync(OUT, { recursive: true, force: true });
