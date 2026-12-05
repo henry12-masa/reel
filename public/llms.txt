@@ -1,0 +1,27 @@
+# 巻き継ぐ
+
+> ステラからイグジストまで。シマノ・ダイワの釣りリールを、種類・シリーズ・年式で横断するキュレーションサイト。旧モデルまで含めた全機種名簿つき。
+
+- 公開URL: https://reel.napoblog.com/
+- 運営: [ナポブログ](https://napoblog.com/)
+
+## 主なページ
+
+- [トップ](https://reel.napoblog.com/)
+- [厳選リール一覧(年代・種類・シリーズ・推し度で絞り込み)](https://reel.napoblog.com/kits)
+- [年表](https://reel.napoblog.com/timeline)
+- [種類ガイド](https://reel.napoblog.com/guide)
+- [全機種名簿(種類別・年別)](https://reel.napoblog.com/catalog)
+- [特集](https://reel.napoblog.com/posts)
+- [検索](https://reel.napoblog.com/search)
+- [このサイトについて](https://reel.napoblog.com/pages/about)
+- [プライバシーポリシー](https://reel.napoblog.com/privacy)
+
+## 機械可読データ
+
+- [サイトマップ](https://reel.napoblog.com/sitemap.xml)
+- [RSSフィード](https://reel.napoblog.com/rss.xml)
+
+最終更新: 2026-12-05
+
+<!-- aio-generated -->
